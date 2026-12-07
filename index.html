@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House exterior model</title>
+<style>
+  /* one-screen 3D viewer: the model fills the screen, a caption sits top-left, view controls sit bottom-centre. Single light theme by choice. */
+  :root { color-scheme: light; --ink:#1d2320; --paper:rgba(250,249,245,.92); --line:rgba(29,35,32,.16); --accent:#2f5d3a; --sky:#cfe0ee; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; overflow:hidden; background:var(--sky); color:var(--ink);
+    font:14px/1.35 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-font-smoothing:antialiased; }
+  #app, #app canvas { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; }
+  header { position:fixed; left:12px; top:12px; right:12px; pointer-events:none; }
+  header div { display:inline-block; background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:8px 12px; backdrop-filter:blur(6px); max-width:100%; }
+  h1 { margin:0; font-size:15px; font-weight:650; letter-spacing:-.01em; }
+  header p { margin:2px 0 0; font-size:12px; opacity:.72; }
+  nav { position:fixed; left:0; right:0; bottom:0; padding:10px 10px calc(10px + env(safe-area-inset-bottom)); display:flex; gap:6px; flex-wrap:wrap; justify-content:center; pointer-events:none; }
+  nav .grp { display:flex; gap:0; background:var(--paper); border:1px solid var(--line); border-radius:11px; padding:3px; backdrop-filter:blur(6px); pointer-events:auto; }
+  button { appearance:none; border:0; background:transparent; color:inherit; font:inherit; font-weight:560; padding:9px 12px; border-radius:8px; cursor:pointer; min-height:40px; }
+  button[aria-pressed="true"] { background:var(--accent); color:#fff; }
+  button:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+  #loading { position:fixed; inset:0; display:grid; place-items:center; background:var(--sky); font-size:15px; }
+  .sl label { display:flex; align-items:center; gap:8px; padding:5px 10px; font-weight:560; min-height:40px; }
+  .sl input { width:96px; accent-color:var(--accent); }
+  .sl span { font-size:12px; font-weight:500; opacity:.85; min-width:11.5em; }
+  body.still header, body.still nav { display:none; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="loading">Building the model…</div>
+<header><div><h1>House exterior model</h1><p>Veneer A: Coronado Country Castle, Antique Cream. Veneer C: Cultured Stone Cobblefield, Texas Cream. Body paint: SW 7008 Alabaster. Use the sliders for the veneer and the trim paint. Plants per Andrew Designs LA’s plan. Drag to orbit, pinch to zoom.</p></div></header>
+<nav aria-label="Views">
+  <div class="grp">
+    <button data-view="street">Street</button>
+    <button data-view="aerial">Aerial</button>
+    <button data-view="court">Courtyard</button>
+    <button data-view="back">Backyard</button>
+    <button data-view="plan">Plan</button>
+  </div>
+  <div class="grp sl"><label>Veneer <input type="range" id="s-stone" min="0" max="1" step="1" value="0" aria-label="Veneer"><span id="s-stone-v"></span></label></div>
+  <div class="grp sl"><label>Trim paint <input type="range" id="s-trim" min="0" max="2" step="1" value="2" aria-label="Trim paint"><span id="s-trim-v"></span></label></div>
+  <div class="grp">
+    <button id="t-pergola" aria-pressed="true">Pergola</button>
+  </div>
+</nav>
+<script>if (new URLSearchParams(location.search).get('still') === '1') document.body.classList.add('still');</script>
+<script src="bundle.js"></script>
+</body>
+</html>
