@@ -24,13 +24,18 @@
   .sl label { display:flex; align-items:center; gap:8px; padding:5px 10px; font-weight:560; min-height:40px; }
   .sl input { width:96px; accent-color:var(--accent); }
   .sl span { font-size:12px; font-weight:500; opacity:.85; min-width:11.5em; }
-  body.still header, body.still nav { display:none; }
+  header div { position:relative; padding-right:40px; pointer-events:auto; }
+  #h-close { position:absolute; top:2px; right:2px; min-height:0; width:32px; height:32px; padding:0; font-size:20px; line-height:1; opacity:.7; }
+  #h-open { position:fixed; left:12px; top:12px; width:36px; height:36px; min-height:0; padding:0; border-radius:50%; background:var(--paper); border:1px solid var(--line); font-weight:700; font-style:italic; }
+  #h-open[hidden], header[hidden] { display:none; }
+  body.still header, body.still nav, body.still #h-open { display:none; }
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="loading">Building the model…</div>
-<header><div><h1>House exterior model</h1><p>Veneer A: Coronado Country Castle, Antique Cream. Veneer C: Cultured Stone Cobblefield, Texas Cream. Body paint: SW 7008 Alabaster. Use the sliders for the veneer and the trim paint. Plants per Andrew Designs LA’s plan. Drag to orbit, pinch to zoom.</p></div></header>
+<header id="hdr"><div><button id="h-close" aria-label="Close this note" title="Close">×</button><h1>House exterior model</h1><p>Veneer: Coronado Country Castle, Antique Cream. Paint: SW 7008 Alabaster body, SW 7038 Tony Taupe trim. Plants per Andrew Designs LA’s plan. Drag to orbit, pinch to zoom.</p></div></header>
+<button id="h-open" aria-label="Show the note" title="About this model" hidden>i</button>
 <nav aria-label="Views">
   <div class="grp">
     <button data-view="street">Street</button>
@@ -39,13 +44,13 @@
     <button data-view="back">Backyard</button>
     <button data-view="plan">Plan</button>
   </div>
-  <div class="grp sl"><label>Veneer <input type="range" id="s-stone" min="0" max="1" step="1" value="0" aria-label="Veneer"><span id="s-stone-v"></span></label></div>
-  <div class="grp sl"><label>Trim paint <input type="range" id="s-trim" min="0" max="2" step="1" value="2" aria-label="Trim paint"><span id="s-trim-v"></span></label></div>
   <div class="grp">
     <button id="t-pergola" aria-pressed="true">Pergola</button>
   </div>
 </nav>
 <script>if (new URLSearchParams(location.search).get('still') === '1') document.body.classList.add('still');</script>
+<script>(function () { var h = document.getElementById('hdr'), c = document.getElementById('h-close'), o = document.getElementById('h-open');
+  c.addEventListener('click', function () { h.hidden = true; o.hidden = false; }); o.addEventListener('click', function () { h.hidden = false; o.hidden = true; }); })();</script>
 <script src="bundle.js"></script>
 </body>
 </html>
