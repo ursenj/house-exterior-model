@@ -34,7 +34,7 @@
 <body>
 <div id="app"></div>
 <div id="loading">Building the model…</div>
-<header id="hdr"><div><button id="h-close" aria-label="Close this note" title="Close">×</button><h1>House exterior model</h1><p>Veneer: Coronado Country Castle, Antique Cream. Paint: SW 7008 Alabaster body, SW 7038 Tony Taupe trim. Plants per Andrew Designs LA’s plan. Drag to orbit, pinch to zoom.</p></div></header>
+<header id="hdr"><div><button id="h-close" aria-label="Close this note" title="Close">×</button><h1>House exterior model</h1><p>Veneer: Coronado Country Castle, Antique Cream. Paint: SW 7008 Alabaster body; trim slider switches SW 7038 Tony Taupe and SW 7045 Intellectual Gray. Plants per Andrew Designs LA’s plan. Drag to orbit, pinch to zoom.</p></div></header>
 <button id="h-open" aria-label="Show the note" title="About this model" hidden>i</button>
 <nav aria-label="Views">
   <div class="grp">
@@ -44,10 +44,11 @@
     <button data-view="back">Backyard</button>
     <button data-view="plan">Plan</button>
   </div>
+  <div class="grp sl"><label>Trim <input type="range" id="s-trim" min="0" max="1" step="1" value="0" aria-label="Trim paint color"> <span id="s-trim-v"></span></label></div>
 </nav>
 <script>if (new URLSearchParams(location.search).get('still') === '1') document.body.classList.add('still');</script>
 <script>(function () { var h = document.getElementById('hdr'), c = document.getElementById('h-close'), o = document.getElementById('h-open');
   c.addEventListener('click', function () { h.hidden = true; o.hidden = false; }); o.addEventListener('click', function () { h.hidden = false; o.hidden = true; }); })();</script>
-<script src="bundle.js?v=6c2580a62f"></script>
+<script src="bundle.js?v=bcc932df5a"></script>
 </body>
 </html>
